@@ -5,6 +5,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
@@ -238,24 +239,9 @@ namespace SSLCertificateMaker.Avalonia
             WebServerPresetButton.Click += WebServerPresetButton_OnClick;
             CaPresetButton.Click += CaPresetButton_OnClick;
             ConvertButton.Click += Convert;
-            KeyUsageEditButton.Click += (sender, args) =>
-            {
-                if (ExtendedKeyUsageBox.IsVisible) ExtendedKeyUsageBox.IsVisible = false;
-                if (AdvancedBox.IsVisible) AdvancedBox.IsVisible = false;
-                KeyUsageBox.IsVisible = !KeyUsageBox.IsVisible;
-            };
-            ExtendedKeyUsageEditButton.Click += (sender, args) =>
-            {
-                if (KeyUsageBox.IsVisible) KeyUsageBox.IsVisible = false;
-                if (AdvancedBox.IsVisible) AdvancedBox.IsVisible = false;
-                ExtendedKeyUsageBox.IsVisible = !ExtendedKeyUsageBox.IsVisible;
-            };
-            AdvancedEditButton.Click += (_, _) =>
-            {
-                if (ExtendedKeyUsageBox.IsVisible) ExtendedKeyUsageBox.IsVisible = false;
-                if (KeyUsageBox.IsVisible) KeyUsageBox.IsVisible = false;
-                AdvancedBox.IsVisible = !AdvancedBox.IsVisible;
-            };
+            KeyUsageEditButton.Click += (_, _) => ToggleExpander(KeyUsageBox, ExtendedKeyUsageBox, AdvancedBox);
+            ExtendedKeyUsageEditButton.Click += (_, _) => ToggleExpander(ExtendedKeyUsageBox, KeyUsageBox, AdvancedBox);
+            AdvancedEditButton.Click += (_, _) => ToggleExpander(AdvancedBox, ExtendedKeyUsageBox, KeyUsageBox);
             CopyIssuerButton.Click += async (_,_) =>
             {
                 var file = IssuerCombo.SelectedItem as string;
@@ -1290,6 +1276,73 @@ namespace SSLCertificateMaker.Avalonia
         private void SetKeyUsageSelection(Func<MultiSelectIntItem, bool> selector)
         {
             KeyUsageListBox.SelectedItems = KeyUsageOptions.Where(selector).ToList();
+        }
+
+        // ---- Expand / collapse animation ----
+        private static readonly TimeSpan ExpanderDuration = TimeSpan.FromMilliseconds(220);
+        private readonly Dictionary<Border, (bool Expand, CancellationTokenSource Cts)> expanderStates = new();
+
+        private void ToggleExpander(Border box, params Border[] others)
+        {
+            foreach (var other in others)
+                if (IsExpanderOpen(other)) _ = AnimateExpanderAsync(other, false);
+            _ = AnimateExpanderAsync(box, !IsExpanderOpen(box));
+        }
+
+        private bool IsExpanderOpen(Border box) =>
+            expanderStates.TryGetValue(box, out var s) ? s.Expand : box.IsVisible;
+
+        private async Task AnimateExpanderAsync(Border box, bool expand)
+        {
+            if (expanderStates.TryGetValue(box, out var old)) old.Cts.Cancel();
+            var cts = new CancellationTokenSource();
+            expanderStates[box] = (expand, cts);
+
+            double from = box.IsVisible ? box.Bounds.Height : 0;
+            double to = 0;
+            if (expand)
+            {
+                // Measure the natural height using the width the box will occupy.
+                box.Height = double.NaN;
+                box.IsVisible = true;
+                var width = (box.Parent as Control)?.Bounds.Width ?? box.Bounds.Width;
+                box.Measure(new Size(width > 0 ? width : double.PositiveInfinity, double.PositiveInfinity));
+                to = box.DesiredSize.Height;
+            }
+
+            box.ClipToBounds = true;
+            var animation = new global::Avalonia.Animation.Animation
+            {
+                Duration = ExpanderDuration,
+                Easing = new global::Avalonia.Animation.Easings.CubicEaseOut(),
+                FillMode = global::Avalonia.Animation.FillMode.Forward,
+                Children =
+                {
+                    new global::Avalonia.Animation.KeyFrame
+                    {
+                        Cue = new global::Avalonia.Animation.Cue(0d),
+                        Setters = { new Setter(Layoutable.HeightProperty, from), new Setter(Visual.OpacityProperty, expand ? 0d : 1d) }
+                    },
+                    new global::Avalonia.Animation.KeyFrame
+                    {
+                        Cue = new global::Avalonia.Animation.Cue(1d),
+                        Setters = { new Setter(Layoutable.HeightProperty, to), new Setter(Visual.OpacityProperty, expand ? 1d : 0d) }
+                    }
+                }
+            };
+
+            try
+            {
+                await animation.RunAsync(box, cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                return; // superseded by a newer animation, which owns the final state
+            }
+
+            box.Height = double.NaN;
+            box.Opacity = 1;
+            box.IsVisible = expand;
         }
 
         private void SetExtendedKeyUsageSelection(Func<MultiSelectKeyPurposeItem, bool> selector)

@@ -1,4 +1,4 @@
-SET PackageVersion=4.1.11
+SET PackageVersion=4.2.0
 SET Configuration=Release
 
 del nupkg\SSLCertificateMaker*.nupkg
