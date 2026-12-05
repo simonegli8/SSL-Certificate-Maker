@@ -4,6 +4,7 @@
     <File Path="push-to-nuget.bat" />
     <File Path="README.md" />
     <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="SSLCertificateMaker.Avalonia/SSLCertificateMaker.Avalonia.csproj" />
