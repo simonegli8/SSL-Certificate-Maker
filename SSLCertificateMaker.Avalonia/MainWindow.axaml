@@ -10,7 +10,8 @@
         x:Class="SSLCertificateMaker.Avalonia.MainWindow"
         Title="SSL Certificate Maker"
         Width="600" Height="700"
-        MinWidth="520" MinHeight="580">
+        MinWidth="520" MinHeight="580"
+        Icon="avares://SSLCertificateMaker/Resources/cert.ico">
     <Window.Resources>
         <vm:ThemeToDeleteIconConverter x:Key="ThemeToDeleteIconConverter"/>
     </Window.Resources>

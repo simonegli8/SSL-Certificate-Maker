@@ -55,6 +55,7 @@
 		<None Remove="pen-white.png" />
 		<None Remove="pen.png" />
 		<None Remove="pen.svg" />
+		<None Remove="Resources\cert.ico" />
 		<None Remove="Resources\cert.png" />
 		<None Remove="Resources\download-gray.png" />
 		<None Remove="Resources\download-white.png" />
@@ -66,6 +67,7 @@
 		<None Remove="Resources\upload.png" />
 	</ItemGroup>
 	<ItemGroup>
+		<AvaloniaResource Include="Resources\cert.ico" />
 		<AvaloniaResource Include="Resources\delete-white.png" />
 		<AvaloniaResource Include="Resources\delete-white.svg" />
 		<AvaloniaResource Include="Resources\delete.png" />
@@ -116,11 +118,6 @@
 	</ItemGroup>-->
 
 	<ItemGroup>
-		<AvaloniaResource Remove="cert.ico" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<EmbeddedResource Include="Resources\cert.ico" />
 		<EmbeddedResource Include="Resources\cert.png" />
 	</ItemGroup>
 
