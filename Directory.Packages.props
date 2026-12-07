@@ -8,20 +8,20 @@
     </PropertyGroup>
     <ItemGroup>
         <!-- Avalonia -->
-        <PackageVersion Include="Avalonia" Version="12.1.6" />
-        <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.6" />
-        <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.6" />
-        <PackageVersion Include="Avalonia.Desktop" Version="12.1.6" />
-        <PackageVersion Include="Avalonia.Native" Version="12.1.6" />
+        <PackageVersion Include="Avalonia" Version="12.2.1" />
+        <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+        <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+        <PackageVersion Include="Avalonia.Native" Version="12.2.1" />
         <PackageVersion Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.17" />
         <PackageVersion Include="Svg.Controls.Avalonia" Version="12.0.0.17" />
         <PackageVersion Include="FluentAvaloniaUI" Version="3.1.0" />
         <PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
-        <PackageVersion Include="Xaml.Behaviors.Interactions" Version="12.0.7" />
-        <PackageVersion Include="Xaml.Behaviors.Interactivity" Version="12.0.7" />
+        <PackageVersion Include="Xaml.Behaviors.Interactions" Version="12.2.0" />
+        <PackageVersion Include="Xaml.Behaviors.Interactivity" Version="12.2.0" />
         <PackageVersion Include="GroupBox.Avalonia" Version="12.0.0" />
-        <PackageVersion Include="AvaloniaDialogs" Version="3.7.1" />
-        <PackageVersion Include="DialogHost.Avalonia" Version="0.12.3" />
+        <PackageVersion Include="AvaloniaDialogs" Version="3.7.2" />
+        <PackageVersion Include="DialogHost.Avalonia" Version="0.12.4" />
 
         <PackageVersion Include="System.Text.Json" Version="11.0.0" />
         <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
