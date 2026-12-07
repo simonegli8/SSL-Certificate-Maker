@@ -14,7 +14,7 @@ signed by globally-trusted certificate authority like [LetsEncrypt - Free SSL/TL
 
 ## Usage
 
-To install SSL-Certificate-Maker, install the [.NET 10 SDK](https://get.dot.net/10.0) and run the shell command:
+To install SSL-Certificate-Maker, install the [.NET 11 SDK](https://get.dot.net/11.0) and run the shell command:
 
 ```
 dotnet tool install -g SSLCertificateMaker
